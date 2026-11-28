@@ -136,16 +136,13 @@ Not covered by tests: how the page looks. Check changes in a browser.
 
 ## Open questions
 
-### Copy to confirm (user)
-- Meta: "owned inference infrastructure supporting model compression (pruning, quantization,
-  sparsification)". The résumé says "infrastructure support ... model optimization"; "owned" is
-  the stronger claim.
-- Tarifica: the typed line now says "Built 300+ web scrapers" (from the résumé); the older "refactored a legacy codebase
-  with logging, observability, and tests" was dropped because the résumé has no line for it. Restore it if true.
-- Amazon: "led a high-traffic service's migration to AWS". The user could not say for certain
-  what the service ran on before; reword if it was an AWS-to-AWS move.
-- Pen notes: all confirmed by the user on 2026-11-28, including those drafted by Claude. The fraud
-  note's "99%" is a figure of speech, not a measured result.
+### Copy (confirmed by the user 2026-11-28)
+The user accepted the typed claims and every pen note as written. Worth knowing if they come up:
+- Meta says "owned inference infrastructure"; the résumé says "infrastructure support".
+- Amazon says "led a high-traffic service's migration to AWS"; the service was a legacy one moved when
+  the org joined AWS, and the user was unsure what it ran on before.
+- Tarifica no longer mentions the legacy-codebase refactor, which the résumé does not list.
+- The fraud note's "99%" is a figure of speech, not a measured result.
 
 ### Other
 - Raft/Paxos link still points at the GitHub profile root. Update when the repo exists.
