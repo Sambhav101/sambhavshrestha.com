@@ -26,7 +26,8 @@ Success looks like:
 - Any JavaScript. The page ships none, and a test enforces it.
 - Scroll-triggered animation, flip cards, page-turn navigation, sound, visitor drawing. All were
   offered on 2026-11-28 and declined as "too much".
-- Removing the retired chatbot backend (`api/`, `vercel.json`). Tracked in issue #10.
+- A chatbot. The v2 widget went in v3 and its backend (`api/chat.js`, `vercel.json`) was deleted on
+  2026-11-28; both are in git history at `9227deb`.
 - Any framework or build step.
 
 ## Requirements & constraints
@@ -146,4 +147,4 @@ The user accepted the typed claims and every pen note as written. Worth knowing 
 
 ### Other
 - Raft/Paxos link still points at the GitHub profile root. Update when the repo exists.
-- Carried over: issues #10 (exposed `api/chat.js`), #11 (links dropped from v2), #12 (legacy CNAME).
+- Carried over: issues #11 (links dropped from v2), #12 (legacy CNAME).
