@@ -11,7 +11,7 @@ Last updated 2026-11-28 UTC. v4 sketchbook is live on sambhavshrestha.com (PR #1
 - Nothing.
 
 ## Next
-1. User confirms the copy listed in `DESIGN.md` → "Copy to confirm" (Meta "owned", Amazon "migration to AWS", Tarifica line, the pen notes Claude drafted).
+1. User confirms the copy listed in `DESIGN.md` → "Copy to confirm" (Meta "owned", Amazon "migration to AWS", Tarifica line). Every pen note is confirmed.
 2. Carried over: issues #10, #11, #12; Raft/Paxos link still points at the GitHub profile root.
 
 ## Known issues

@@ -113,7 +113,7 @@ interaction to manage, and Vercel serves it as is.
 
 | Risk | Guard |
 |---|---|
-| Jokes land badly with a recruiter, or imply something untrue. | The user chose or wrote the Work notes. The project-note and GPA jokes were drafted by Claude and are listed below for the user to review. |
+| Jokes land badly with a recruiter, or imply something untrue. | The user chose or wrote the Work notes and confirmed every pen note on 2026-11-28. |
 | A description overstates a role. | See "Copy to confirm" below. |
 | Courier is harder to read than a text face, most of all in the narrow notes. | Body stays at 16px, notes at 14.5px; revisit if the user finds it tiring. |
 | Google Fonts blocked or slow. | Fallbacks are Courier New and a system cursive; layout does not depend on font metrics. |
@@ -144,9 +144,8 @@ Not covered by tests: how the page looks. Check changes in a browser.
   with logging, observability, and tests" was dropped because the résumé has no line for it. Restore it if true.
 - Amazon: "led a high-traffic service's migration to AWS". The user could not say for certain
   what the service ran on before; reword if it was an AWS-to-AWS move.
-- Pen notes drafted by Claude and not yet edited by the user: all eight project notes, "the
-  missing 0.07 still bothers me", "I reply faster than my processor adds", "me (not to scale)",
-  and the Meta note. The fraud note's "99%" is a figure of speech, not a measured result.
+- Pen notes: all confirmed by the user on 2026-11-28, including those drafted by Claude. The fraud
+  note's "99%" is a figure of speech, not a measured result.
 
 ### Other
 - Raft/Paxos link still points at the GitHub profile root. Update when the repo exists.
