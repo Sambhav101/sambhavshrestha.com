@@ -4,309 +4,302 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sambhav Shrestha</title>
-<meta name="description" content="Sambhav Shrestha, software engineer working on the infrastructure behind machine learning.">
+<meta name="description" content="Sambhav Shrestha, software engineer working on systems and the infrastructure behind machine learning.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
-/* ---- tokens (closed list, see DESIGN.md) ---- */
+/* Sketchbook (v4). Tokens and rules: DESIGN.md. Typed text is the résumé; blue pen is commentary. */
 :root{
-  --paper:#fbf9f4; --ink:#1a1c19; --muted:#60645c; --line:#e6e3da; --accent:#2f6b45;
-  --tint-1:#e6ede4; --tint-2:#f0e8d9; --tint-3:#e3e8ee; --tint-4:#eee3e8;
-  --serif:"Newsreader",Georgia,"Times New Roman",serif;
-  --sans:"Inter",-apple-system,"Helvetica Neue",sans-serif;
-  --measure:880px; --radius:10px; --s:8px;
+  --paper:#fcfbf6; --dot:#cfd3da; --card:#ffffff; --type:#23262c; --soft:#5a5f6b; --pen:#1f3fbf; --marker:#ffe45c;
+  --typed:"Courier Prime","Courier New",monospace; --hand:"Nanum Pen Script","Comic Sans MS",cursive;
+  --s:8px; --lift:0 1px 2px #0003,0 3px 8px #0001;
 }
-
-/* ---- base ---- */
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-img{max-width:100%;display:block}
-h1,h2,h3,p{margin:0}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.wrap{max-width:var(--measure);margin:0 auto;padding:0 calc(var(--s)*3)}
+body{margin:0;color:var(--type);font-family:var(--typed);font-size:16px;line-height:1.5;
+  background:var(--paper) radial-gradient(var(--dot) 1.2px,transparent 1.3px) 0 0/24px 24px}
+h1,h2,h3,p{margin:0;font-size:inherit;font-weight:400}
+img{display:block}
+a{color:inherit;text-decoration-color:var(--pen);text-decoration-thickness:2px;text-underline-offset:4px}
+a:hover{color:var(--pen)}
+:focus-visible{outline:2px dashed var(--pen);outline-offset:4px}
+.page{max-width:1120px;margin:0 auto;padding:0 calc(var(--s)*3) calc(var(--s)*8)}
 
-/* ---- text roles ---- */
-.label{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.meta{font-family:var(--sans);font-size:13px;color:var(--muted)}
-.link,.link.meta{color:var(--accent);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;transition:text-decoration-color .15s}
-.link:hover,.link:focus-visible{text-decoration-color:currentColor}
-.pill{display:inline-block;font-family:var(--sans);font-size:13px;font-weight:500;line-height:1;padding:calc(var(--s)*1.25) calc(var(--s)*2);border:1px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;transition:background .15s,color .15s}
-.pill:hover,.pill:focus-visible{background:var(--ink);color:var(--paper)}
-.title{font-size:20px;font-weight:500}
-.desc{margin-top:calc(var(--s)*.5);font-size:16px;color:#33362f}
+/* pen, marker, stickers */
+.hand{font-family:var(--hand);color:var(--pen);line-height:1}
+.doodle{fill:none;stroke:var(--pen);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;filter:url(#rough)}
+.doodle.fill{fill:var(--pen)}
+.doodle.thin{stroke-width:1.8}
+.doodle.paper{fill:var(--card)}
+.doodle.inv{stroke:var(--card)}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s .2s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+mark{background:linear-gradient(104deg,transparent .4em,var(--marker) .5em,var(--marker) calc(100% - .5em),transparent calc(100% - .3em));padding:0 .5em;margin:0 -.5em;color:inherit;font-weight:700}
+.circled{position:relative;white-space:nowrap}
+.circled::after{content:"";position:absolute;inset:-5px -12px -7px;border:2.5px solid var(--pen);border-radius:50%;transform:rotate(-3deg);filter:url(#rough)}
+.sticker{width:58px;height:58px;padding:7px;object-fit:contain;background:var(--card);border-radius:10px;box-shadow:var(--lift);transform:rotate(-4deg)}
+.sticker.tilt{transform:rotate(3deg)}
 
-/* ---- header ---- */
-.site-header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:var(--s) calc(var(--s)*3);padding:calc(var(--s)*3) 0;border-bottom:1px solid var(--line)}
-.site-header .name{font-style:italic;font-size:20px}
-.site-header nav{display:flex;flex-wrap:wrap;gap:calc(var(--s)*2);font-family:var(--sans);font-size:13px;color:var(--muted)}
-.site-header nav a:hover,.site-header nav a:focus-visible{color:var(--ink)}
+/* intro */
+.intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:calc(var(--s)*4);align-items:end;padding:calc(var(--s)*6) 0 calc(var(--s)*2)}
+.intro h1{font-size:clamp(60px,9.5vw,112px);transform:rotate(-2deg);transform-origin:left;display:inline-block}
+.intro .under{display:block;width:min(600px,92%);height:24px;margin-top:-4px}
+.intro p{max-width:38em;margin-top:calc(var(--s)*2.5)}
+.intro .links{display:flex;flex-wrap:wrap;gap:calc(var(--s)*1.5) calc(var(--s)*2);margin-top:calc(var(--s)*3)}
+/* links as paper tags stuck under the intro: pen icon, typed label, each at its own tilt */
+.intro .links a{display:inline-flex;align-items:center;gap:var(--s);padding:7px 14px 7px 10px;background:var(--card);border-radius:8px;box-shadow:var(--lift);font-weight:700;font-size:15px;text-decoration:none;color:var(--type);transform:rotate(-2deg);transition:transform .15s}
+.intro .links a:nth-child(even){transform:rotate(1.5deg)}
+.intro .links a.primary{background:var(--marker)}
+.intro .links a:hover,.intro .links a:focus-visible{transform:rotate(0) translateY(-2px)}
+.intro .links svg{width:26px;height:26px;flex:none}
+.doodle.ico{stroke-width:4}
+.wave{width:190px;height:215px;margin:0}
+.wave figcaption{font-size:28px;text-align:center;transform:rotate(-4deg)}
+.wave svg{width:100%;height:165px}
 
-/* ---- intro ---- */
-.intro{padding:calc(var(--s)*10) 0 calc(var(--s)*8)}
-.intro h1{font-weight:400;font-size:clamp(44px,8vw,72px);line-height:1;letter-spacing:-.015em;margin-bottom:calc(var(--s)*3)}
-.intro p{max-width:34em;margin-bottom:calc(var(--s)*3);color:#33362f}
-.intro .actions{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--s)*3);font-family:var(--sans);font-size:13px}
+/* sections */
+.section{padding-top:calc(var(--s)*5)}
+.section>h2{font-size:42px;margin-bottom:var(--s);transform:rotate(-1.5deg);transform-origin:left}
 
-/* ---- section: rule, label, content ---- */
-.section{padding:calc(var(--s)*3) 0 calc(var(--s)*6);border-top:1px solid var(--line)}
-.section>.label{display:block;margin-bottom:calc(var(--s)*2)}
-
-/* ---- row: logo | body | date (work entries) ---- */
-.row{display:flex;gap:calc(var(--s)*2);align-items:flex-start;padding:calc(var(--s)*2) 0;border-bottom:1px solid var(--line)}
-.row:last-child{border-bottom:0}
-.row .logo{width:40px;height:40px;flex:0 0 auto;object-fit:contain}
-.row .body{flex:1;min-width:0}
-.row .title .sub{font-weight:400;color:var(--muted)}
-.row .role{color:var(--muted)}
-.row .date{white-space:nowrap;padding-top:4px}
-
-/* ---- grid + card (projects, education) ---- */
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--s)*2)}
-.card{--tint:var(--tint-1);display:flex;flex-direction:column;justify-content:space-between;gap:calc(var(--s)*2);padding:calc(var(--s)*2.5);border-radius:var(--radius);background:var(--tint);transition:transform .15s}
-.card:hover{transform:translateY(-2px)}
-.card-outline{background:transparent;border:1px solid var(--line)}
-.card .foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--s)}
-.card .logo{width:40px;height:40px;object-fit:contain;margin-bottom:var(--s)}
-.show-all{margin-top:calc(var(--s)*3)}
-[hidden]{display:none!important}
-
-/* ---- contact band ---- */
-.contact{background:var(--ink);color:var(--paper);padding:calc(var(--s)*8) 0}
-.contact h2{font-weight:400;font-size:32px;margin-bottom:var(--s)}
-.contact .links{display:flex;flex-wrap:wrap;gap:calc(var(--s)*3);font-family:var(--sans);font-size:13px}
-.contact .links a{opacity:.75;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;transition:opacity .15s,text-decoration-color .15s}
-.contact .links a:hover,.contact .links a:focus-visible{opacity:1;text-decoration-color:currentColor}
-.contact :focus-visible{outline-color:var(--paper)}
-
-/* ---- one breakpoint ---- */
-@media (max-width:640px){
-  .grid{grid-template-columns:1fr}
-  .row{flex-wrap:wrap}
-  .row .date{width:100%;padding:0 0 0 56px}
-  .intro{padding:calc(var(--s)*6) 0 calc(var(--s)*5)}
-  .contact .links{gap:var(--s) calc(var(--s)*2)}
+/* job rows (work and school): sticker | text, pen note under the row; work notes move to the right margin above 1120px */
+.job{position:relative;display:grid;grid-template-columns:58px minmax(0,1fr);column-gap:calc(var(--s)*2.5);padding:calc(var(--s)*1.5) 0}
+.job h3{font-weight:700}
+.job .meta{color:var(--soft);font-size:15px}
+.note{position:relative;grid-column:2;margin-top:calc(var(--s)*1.5);padding-left:44px;font-size:25px;transform:rotate(-2deg);transform-origin:left}
+.job:nth-child(even) .note{transform:rotate(1.5deg)}
+.note svg{position:absolute;left:0;width:36px;height:30px;margin-top:-8px;transform:rotate(55deg)}
+@media (min-width:1121px){
+  .jobs{max-width:680px}
+  .jobs .note{position:absolute;grid-column:auto;left:calc(100% + 72px);top:6px;width:290px;margin-top:0;padding-left:0;font-size:27px}
+  .jobs .note svg{left:auto;right:calc(100% + 6px);top:2px;width:62px;height:34px;margin-top:0;transform:none}
 }
 
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{.contact{background:transparent;color:var(--ink)}.contact .links a{opacity:1}}
+/* project cards taped to the page */
+.wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--s)*3.5) calc(var(--s)*2.5);padding-top:calc(var(--s)*2.5)}
+@media (min-width:1240px){.wall{margin:0 -44px}}
+.card{position:relative;display:flex;flex-direction:column;padding:calc(var(--s)*2.25) calc(var(--s)*1.75) calc(var(--s)*1.25);background:var(--note,var(--card));box-shadow:0 1px 2px #0002,0 6px 14px #0001;font-size:14.5px;line-height:1.45;transform:rotate(-1.2deg)}
+.card:nth-child(3n+2){transform:rotate(1deg)}
+.card:nth-child(3n){transform:rotate(-.4deg)}
+.card::before{content:"";position:absolute;top:-11px;left:50%;width:74px;height:22px;margin-left:-37px;background:#ffffffb0;box-shadow:0 1px 2px #0002;transform:rotate(-3deg)}
+.card:nth-child(even)::before{transform:rotate(4deg);margin-left:-50px}
+.card .pic{width:100%;height:92px;margin-bottom:calc(var(--s)*.75)}
+/* sticky-note colours repeat every eight notes; at four across none repeats in a row or column */
+.card:nth-child(8n+1),.card:nth-child(8n+7){--note:#fff3a8}
+.card:nth-child(8n+2),.card:nth-child(8n+8){--note:#ffd9e2}
+.card:nth-child(8n+3),.card:nth-child(8n+5){--note:#d3e9ff}
+.card:nth-child(8n+4),.card:nth-child(8n+6){--note:#d9f2d2}
+.card h3{font-weight:700;font-size:15.5px}
+.card .with{color:var(--soft);font-size:13.5px}
+.card .what{margin-top:calc(var(--s)*.5);flex:1}
+.card .hand{font-size:23px;margin-top:calc(var(--s)*.75);transform:rotate(-2deg);transform-origin:left}
+
+/* school and sign-off share the last row */
+.last{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:calc(var(--s)*6)}
+.bye .big{font-size:clamp(44px,6vw,60px);margin-bottom:0;transform:rotate(-2deg);display:inline-block}
+.bye a{font-weight:700;overflow-wrap:anywhere}
+.bye p{margin-top:var(--s)}
+.bye .aside{font-size:26px}
+
+@media (max-width:1060px){
+  .wall{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .intro{grid-template-columns:1fr;padding-top:calc(var(--s)*4)}
+  .wave{display:none}
+  .job{grid-template-columns:44px minmax(0,1fr);column-gap:calc(var(--s)*1.5)}
+  .sticker{width:44px;height:44px;padding:5px}
+  .wall{column-gap:calc(var(--s)*2)}
+  .card{padding:calc(var(--s)*2) calc(var(--s)*1.5) var(--s);font-size:14px}
+  .card .pic{height:104px}
+  .last{grid-template-columns:1fr;gap:0}
+}
+@media (max-width:430px){.wall{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.draw{animation:none;stroke-dashoffset:0}.intro .links a{transition:none}}
 </style>
-<noscript><style>#projects .card[hidden]{display:flex!important}.show-all{display:none}</style></noscript>
 </head>
 <body>
 
-<div class="wrap">
-  <header class="site-header">
-    <a class="name" href="#top">Sambhav Shrestha</a>
-    <nav aria-label="Sections">
-      <a href="#work">Work</a>
-      <a href="#projects">Projects</a>
-      <a href="#education">Education</a>
-      <a href="#contact">Contact</a>
-    </nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
+  <!-- link-tag icons on a 48 x 48 board -->
+  <symbol id="i-mail" viewBox="0 0 48 48"><rect class="doodle ico" x="6" y="12" width="36" height="26" rx="3"/><path class="doodle ico" d="M7 14 L24 28 L41 14"/></symbol>
+  <symbol id="i-page" viewBox="0 0 48 48"><path class="doodle ico" d="M12 6 h16 l10 10 v26 h-26 z M28 6 v10 h10 M18 27 h13 M18 34 l9 1"/></symbol>
+  <symbol id="i-person" viewBox="0 0 48 48"><circle class="doodle ico" cx="24" cy="16" r="8"/><path class="doodle ico" d="M8 42 c2 -13 30 -13 32 0"/></symbol>
+  <symbol id="i-code" viewBox="0 0 48 48"><path class="doodle ico" d="M17 14 L6 24 L17 34 M31 14 L42 24 L31 34 M27 8 L21 40"/></symbol>
+  <symbol id="arrow" viewBox="0 0 62 34"><path class="doodle" d="M58 8 C 42 0, 20 6, 6 24 M6 24 l2 -12 M6 24 l12 -3"/></symbol>
+
+  <!-- one doodle per project, all on a 120 x 70 board -->
+  <symbol id="d-sherlock" viewBox="0 0 120 70"><circle class="doodle" cx="52" cy="30" r="20"/><path class="doodle" d="M67 44 L88 64"/><path class="doodle thin" d="M46 25 c0 -9 13 -9 13 -1 c0 6 -7 5 -7 11 M52 41 v1"/></symbol>
+  <symbol id="d-argument" viewBox="0 0 120 70"><path class="doodle" d="M10 10 h46 v26 h-28 l-10 10 v-10 h-8 z"/><path class="doodle" d="M66 26 h44 v26 h-8 v10 l-10 -10 h-26 z"/><path class="doodle thin" d="M20 20 h26 M20 27 h16 M78 40 l6 6 l14 -14"/></symbol>
+  <symbol id="d-raft" viewBox="0 0 120 70"><path class="doodle thin" d="M60 10 L92 30 L80 60 L40 60 L28 30 Z M60 10 L80 60 M60 10 L40 60 M28 30 L92 30 M28 30 L80 60 M92 30 L40 60"/><circle class="doodle fill" cx="60" cy="10" r="7"/><circle class="doodle paper" cx="92" cy="30" r="6"/><circle class="doodle paper" cx="80" cy="60" r="6"/><circle class="doodle paper" cx="40" cy="60" r="6"/><circle class="doodle paper" cx="28" cy="30" r="6"/></symbol>
+  <symbol id="d-mips" viewBox="0 0 120 70"><rect class="doodle" x="38" y="13" width="44" height="44" rx="3"/><rect class="doodle thin" x="50" y="25" width="20" height="20"/><path class="doodle thin" d="M46 13 v-9 M60 13 v-9 M74 13 v-9 M46 57 v9 M60 57 v9 M74 57 v9 M38 22 h-10 M38 35 h-10 M38 48 h-10 M82 22 h10 M82 35 h10 M82 48 h10"/></symbol>
+  <symbol id="d-frequency" viewBox="0 0 120 70"><path class="doodle" d="M8 24 C 22 0, 36 0, 50 24 S 78 48, 92 24 S 106 8, 112 14"/><path class="doodle thin" d="M8 52 q5 -14 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0"/></symbol>
+  <symbol id="d-stock" viewBox="0 0 120 70"><path class="doodle" d="M14 6 V60 H112"/><path class="doodle" d="M20 50 L34 38 L44 46 L58 26 L68 34 L78 20"/><path class="doodle thin" stroke-dasharray="4 6" d="M78 20 L90 24 L104 8"/></symbol>
+  <symbol id="d-police" viewBox="0 0 120 70"><path class="doodle" d="M14 6 V60 H112"/><rect class="doodle" x="26" y="34" width="16" height="26"/><rect class="doodle fill" x="54" y="16" width="16" height="44"/><rect class="doodle" x="82" y="42" width="16" height="18"/></symbol>
+  <symbol id="d-fraud" viewBox="0 0 120 70"><rect class="doodle" x="18" y="12" width="74" height="46" rx="5"/><path class="doodle" d="M18 26 L92 27"/><path class="doodle thin" d="M28 44 l22 1"/><circle class="doodle fill" cx="96" cy="50" r="14"/><path class="doodle inv" d="M95 41 l2 10 M96 57 l1 1"/></symbol>
+</svg>
+
+<div class="page">
+  <header class="intro" id="top">
+    <div>
+      <h1 class="hand">Sambhav Shrestha</h1>
+      <svg class="under" viewBox="0 0 600 24" preserveAspectRatio="none" aria-hidden="true">
+        <path class="doodle draw" pathLength="1" d="M6 11 C 90 2, 210 20, 340 8 S 540 6, 592 11 C 450 15, 280 18, 130 19"/>
+      </svg>
+      <p>Software engineer working on systems and the infrastructure behind machine learning. Recently at Meta; now at Stony Brook for a master's in computer science.</p>
+      <nav class="links" aria-label="Contact and résumé">
+        <a class="primary" href="./resume.pdf"><svg aria-hidden="true"><use href="#i-page"/></svg>Résumé (PDF)</a>
+        <a href="mailto:sambhavshrestha111@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email me</a>
+        <a href="https://linkedin.com/in/sambhav101"><svg aria-hidden="true"><use href="#i-person"/></svg>LinkedIn</a>
+        <a href="https://github.com/Sambhav101"><svg aria-hidden="true"><use href="#i-code"/></svg>GitHub</a>
+      </nav>
+    </div>
+    <figure class="wave" aria-hidden="true">
+      <figcaption class="hand">me (not to scale)</figcaption>
+      <svg viewBox="0 0 150 130">
+        <circle class="doodle" cx="70" cy="28" r="17"/>
+        <path class="doodle thin" d="M63 25 v2 M77 25 v2 M62 33 q8 7 16 0"/>
+        <path class="doodle" d="M70 45 V88 M70 88 L54 124 M70 88 L88 124 M70 58 L46 76 M70 58 L98 40 L106 20"/>
+        <path class="doodle thin" d="M114 14 q6 4 4 12 M122 8 q9 8 5 20"/>
+      </svg>
+    </figure>
   </header>
 
   <main>
-  <section class="intro" id="top">
-    <h1>Sambhav<br>Shrestha</h1>
-    <p>Software engineer working on the infrastructure behind machine learning. Recently at Meta; now at Stony Brook for a master's in computer science.</p>
-    <div class="actions">
-      <a class="pill" href="mailto:sambhavshrestha111@gmail.com">Get in touch</a>
-      <a class="link" href="./resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (opens in new tab)">Résumé <span aria-hidden="true">↗</span></a>
-    </div>
-  </section>
-
-  <section class="section" id="work">
-    <h2 class="label">Work</h2>
-
-    <article class="row">
-      <img class="logo" src="images/logo_meta.png" alt="">
-      <div class="body">
-        <h3 class="title">Meta <span class="sub">via HCL Technologies</span></h3>
-        <p class="role">ML Infrastructure Engineer</p>
-        <p class="desc">Built Sherlock, an AI assistant that resolves ML-infrastructure questions on its own, plus the monitoring and tooling that keep model training and deployment running.</p>
+    <section class="section" id="work">
+      <h2 class="hand">where I've worked</h2>
+      <div class="jobs">
+        <article class="job">
+          <img class="sticker" src="images/logo_meta.png" alt="">
+          <div>
+            <h3><mark>Meta</mark>, ML Infrastructure Engineer</h3>
+            <p class="meta">via HCL Technologies, Mar 2024 – Jul 2025</p>
+            <p>Built Sherlock, an AI assistant that answers ML-infrastructure questions on its own, and owned inference infrastructure supporting model compression (pruning, quantization, sparsification) for production deployment.</p>
+          </div>
+          <p class="note hand"><svg aria-hidden="true"><use href="#arrow"/></svg>I automated the part of my job where people ask me things</p>
+        </article>
+        <article class="job">
+          <img class="sticker tilt" src="images/logo_tarifica.png" alt="">
+          <div>
+            <h3><mark>Tarifica</mark>, Software &amp; Data Engineer</h3>
+            <p class="meta">Jun 2023 – Feb 2024</p>
+            <p>Built 300+ web scrapers and the pipelines that validate and route telecom pricing data into analytics.</p>
+          </div>
+          <p class="note hand"><svg aria-hidden="true"><use href="#arrow"/></svg>hand-made web scrapers. a dying craft, like software engineering</p>
+        </article>
+        <article class="job">
+          <img class="sticker" src="images/logo_amazon.png" alt="">
+          <div>
+            <h3><mark>Amazon</mark>, Software Development Engineer</h3>
+            <p class="meta">Jul 2022 – Mar 2023</p>
+            <p>Operated production microservices for Amazon Go and Just Walk Out stores, and led a high-traffic service's migration to AWS.</p>
+          </div>
+          <p class="note hand"><svg aria-hidden="true"><use href="#arrow"/></svg>Just Walk Out. after nine months, I did :(</p>
+        </article>
+        <article class="job">
+          <img class="sticker tilt" src="images/logo_microsoft.png" alt="">
+          <div>
+            <h3><mark>Microsoft Research</mark>, Data Science Fellow</h3>
+            <p class="meta">DS3, <span class="circled">Jun – Jul 2021</span></p>
+            <p>Extended the Financial Times police complaints study with statistical models in R.</p>
+          </div>
+          <p class="note hand"><svg aria-hidden="true"><use href="#arrow"/></svg>I was there for eight weeks and will mention it for eighty years</p>
+        </article>
       </div>
-      <span class="meta date">Mar 2024 – Jul 2025</span>
-    </article>
+    </section>
 
-    <article class="row">
-      <img class="logo" src="images/logo_tarifica.png" alt="">
-      <div class="body">
-        <h3 class="title">Tarifica</h3>
-        <p class="role">Software &amp; Data Engineer</p>
-        <p class="desc">Built the pipelines that validate and route telecom pricing data into analytics, and refactored a legacy codebase with logging, observability, and tests.</p>
+    <section class="section" id="projects">
+      <h2 class="hand">things I've made</h2>
+      <div class="wall">
+        <article class="card">
+          <svg class="pic" aria-hidden="true"><use href="#d-sherlock"/></svg>
+          <h3>Sherlock</h3>
+          <p class="with">LLaMA, RAG, PyTorch</p>
+          <p class="what">An AI assistant built at Meta that answers engineers' ML-infrastructure questions. Internal to Meta.</p>
+          <p class="hand">no pipe, no hat, decent at deduction</p>
+        </article>
+        <article class="card">
+          <svg class="pic" aria-hidden="true"><use href="#d-argument"/></svg>
+          <h3><a href="https://github.com/Sambhav101/Argument-Quality-Ranking">Argument Quality Ranking</a></h3>
+          <p class="with">Python, NLP</p>
+          <p class="what">A model that ranks how well-made a written argument is.</p>
+          <p class="hand">it gave this description a 4/10</p>
+        </article>
+        <article class="card">
+          <svg class="pic" aria-hidden="true"><use href="#d-raft"/></svg>
+          <h3><a href="https://github.com/Sambhav101">Raft / Paxos Consensus Simulator</a></h3>
+          <p class="with">Go</p>
+          <p class="what">Watch distributed systems agree, disagree, and recover from failures.</p>
+          <p class="hand">democracy for computers. just as messy.</p>
+        </article>
+        <article class="card">
+          <svg class="pic" aria-hidden="true"><use href="#d-mips"/></svg>
+          <h3><a href="https://github.com/Sambhav101/Cache-enabled-Pipelined-MIPS-Processor">Pipelined MIPS Processor</a></h3>
+          <p class="with">Verilog</p>
+          <p class="what">A 32-bit five-stage CPU with caches, built from scratch.</p>
+          <p class="hand">it can add two numbers. eventually.</p>
+        </article>
+        <article class="card">
+          <svg class="pic" aria-hidden="true"><use href="#d-frequency"/></svg>
+          <h3><a href="https://github.com/Sambhav101/CSE_590_03_VLM">Frequency Prior for Image Generation</a></h3>
+          <p class="with">PyTorch</p>
+          <p class="what">Replacing attention with a frequency-based prior in image generation models.</p>
+          <p class="hand">turns out attention isn't ALL you need</p>
+        </article>
+        <article class="card">
+          <svg class="pic" aria-hidden="true"><use href="#d-stock"/></svg>
+          <h3><a href="https://github.com/Sambhav101/Stocks-Prediction-Using-LSTM">Stock Price Prediction</a></h3>
+          <p class="with">Python</p>
+          <p class="what">An LSTM that forecasts stock prices from historical data.</p>
+          <p class="hand">if this worked I wouldn't need a résumé</p>
+        </article>
+        <article class="card">
+          <svg class="pic" aria-hidden="true"><use href="#d-police"/></svg>
+          <h3><a href="https://github.com/msr-ds3/officer-complaints-2021-group-6">Police Complaints Analysis</a></h3>
+          <p class="with">R</p>
+          <p class="what">Race and gender patterns in police complaints across NYC, Chicago, and Philadelphia, at Microsoft Research.</p>
+          <p class="hand">no joke on this one.</p>
+        </article>
+        <article class="card">
+          <svg class="pic" aria-hidden="true"><use href="#d-fraud"/></svg>
+          <h3><a href="https://github.com/Sambhav101/Credit-Card-Fraud-Detection">Credit Card Fraud Detection</a></h3>
+          <p class="with">R</p>
+          <p class="what">Catching rare fraudulent transactions in an imbalanced dataset with XGBoost and SMOTE.</p>
+          <p class="hand">99% accurate by always guessing "not fraud". the last 1% was the project.</p>
+        </article>
       </div>
-      <span class="meta date">Jun 2023 – Feb 2024</span>
-    </article>
+    </section>
 
-    <article class="row">
-      <img class="logo" src="images/logo_amazon.png" alt="">
-      <div class="body">
-        <h3 class="title">Amazon</h3>
-        <p class="role">Software Development Engineer</p>
-        <p class="desc">Operated production microservices and led a high-traffic service's migration to AWS.</p>
-      </div>
-      <span class="meta date">Jul 2022 – Mar 2023</span>
-    </article>
+    <div class="last">
+      <section class="section" id="education">
+        <h2 class="hand">school</h2>
+        <article class="job">
+          <img class="sticker" src="images/logo_sbu.png" alt="">
+          <div>
+            <h3><mark>Stony Brook University</mark></h3>
+            <p class="meta">M.S. Computer Science, 2025 – 2027</p>
+            <p>GPA 3.5</p>
+          </div>
+        </article>
+        <article class="job">
+          <img class="sticker tilt" src="images/logo_sjc.png" alt="">
+          <div>
+            <h3><mark>St. Joseph's College New York</mark></h3>
+            <p class="meta">B.S. Computer Science &amp; Mathematics, 2018 – 2022</p>
+            <p><span class="circled">GPA 3.93</span>, President's Scholar.</p>
+            <p class="note hand"><svg aria-hidden="true"><use href="#arrow"/></svg>the missing 0.07 still bothers me</p>
+          </div>
+        </article>
+      </section>
 
-    <article class="row">
-      <img class="logo" src="images/logo_microsoft.png" alt="">
-      <div class="body">
-        <h3 class="title">Microsoft Research <span class="sub">DS3</span></h3>
-        <p class="role">Data Science Fellow</p>
-        <p class="desc">Extended the Financial Times police complaints study with statistical models in R.</p>
-      </div>
-      <span class="meta date">Jun – Jul 2021</span>
-    </article>
-  </section>
-
-  <section class="section" id="projects">
-    <h2 class="label">Projects</h2>
-
-    <div class="grid">
-      <article class="card" style="--tint:var(--tint-1)">
-        <div>
-          <h3 class="title">Sherlock</h3>
-          <p class="desc">An AI assistant built at Meta that answers engineers' ML-infrastructure questions, trained on internal forum data.</p>
-        </div>
-        <div class="foot">
-          <span class="label">LLaMA · RAG · PyTorch</span>
-          <span class="meta">internal to Meta</span>
-        </div>
-      </article>
-
-      <article class="card" style="--tint:var(--tint-2)">
-        <div>
-          <h3 class="title">Argument Quality Ranking</h3>
-          <p class="desc">A model that ranks how well-made a written argument is.</p>
-        </div>
-        <div class="foot">
-          <span class="label">Python · NLP</span>
-          <a class="link meta" href="https://github.com/Sambhav101/Argument-Quality-Ranking" target="_blank" rel="noopener" aria-label="Argument Quality Ranking on GitHub (opens in new tab)">GitHub <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-
-      <article class="card" style="--tint:var(--tint-3)">
-        <div>
-          <h3 class="title">Raft / Paxos Consensus Simulator</h3>
-          <p class="desc">Watch distributed systems agree, disagree, and recover from failures.</p>
-        </div>
-        <div class="foot">
-          <span class="label">Go</span>
-          <a class="link meta" href="https://github.com/Sambhav101" target="_blank" rel="noopener" aria-label="Raft / Paxos Consensus Simulator on GitHub (opens in new tab)">GitHub <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-
-      <article class="card" style="--tint:var(--tint-4)">
-        <div>
-          <h3 class="title">Pipelined MIPS Processor</h3>
-          <p class="desc">A 32-bit five-stage CPU with caches, built from scratch.</p>
-        </div>
-        <div class="foot">
-          <span class="label">Verilog</span>
-          <a class="link meta" href="https://github.com/Sambhav101/Cache-enabled-Pipelined-MIPS-Processor" target="_blank" rel="noopener" aria-label="Pipelined MIPS Processor on GitHub (opens in new tab)">GitHub <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-
-      <article class="card" style="--tint:var(--tint-1)" hidden>
-        <div>
-          <h3 class="title">Frequency Prior for Image Generation</h3>
-          <p class="desc">Replacing attention with a frequency-based prior in image generation models.</p>
-        </div>
-        <div class="foot">
-          <span class="label">Python · PyTorch</span>
-          <a class="link meta" href="https://github.com/Sambhav101/CSE_590_03_VLM" target="_blank" rel="noopener" aria-label="Frequency Prior for Image Generation on GitHub (opens in new tab)">GitHub <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-
-      <article class="card" style="--tint:var(--tint-2)" hidden>
-        <div>
-          <h3 class="title">Stock Price Prediction</h3>
-          <p class="desc">An LSTM that forecasts stock prices from historical data.</p>
-        </div>
-        <div class="foot">
-          <span class="label">Python</span>
-          <a class="link meta" href="https://github.com/Sambhav101/Stocks-Prediction-Using-LSTM" target="_blank" rel="noopener" aria-label="Stock Price Prediction on GitHub (opens in new tab)">GitHub <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-
-      <article class="card" style="--tint:var(--tint-3)" hidden>
-        <div>
-          <h3 class="title">Police Complaints Analysis</h3>
-          <p class="desc">Race and gender patterns in police complaints across NYC, Chicago, and Philadelphia, at Microsoft Research.</p>
-        </div>
-        <div class="foot">
-          <span class="label">R</span>
-          <a class="link meta" href="https://github.com/msr-ds3/officer-complaints-2021-group-6" target="_blank" rel="noopener" aria-label="Police Complaints Analysis on GitHub (opens in new tab)">GitHub <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-
-      <article class="card" style="--tint:var(--tint-4)" hidden>
-        <div>
-          <h3 class="title">Credit Card Fraud Detection</h3>
-          <p class="desc">Catching rare fraudulent transactions in an imbalanced dataset with XGBoost and SMOTE.</p>
-        </div>
-        <div class="foot">
-          <span class="label">R</span>
-          <a class="link meta" href="https://github.com/Sambhav101/Credit-Card-Fraud-Detection" target="_blank" rel="noopener" aria-label="Credit Card Fraud Detection on GitHub (opens in new tab)">GitHub <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
+      <section class="section bye" id="contact" aria-labelledby="say-hi">
+        <h2 class="hand big" id="say-hi">say hi:</h2>
+        <p><a href="mailto:sambhavshrestha111@gmail.com">sambhavshrestha111@gmail.com</a></p>
+        <p class="hand aside">I reply faster than my processor adds</p>
+        <p><a href="https://linkedin.com/in/sambhav101">LinkedIn</a> &nbsp; <a href="https://github.com/Sambhav101">GitHub</a></p>
+      </section>
     </div>
-
-    <div class="show-all">
-      <button class="pill" id="show-all" type="button">Show all 8 projects</button>
-    </div>
-  </section>
-
-  <section class="section" id="education">
-    <h2 class="label">Education</h2>
-
-    <div class="grid">
-      <article class="card card-outline">
-        <div>
-          <img class="logo" src="images/logo_sbu.png" alt="">
-          <h3 class="title">Stony Brook University</h3>
-          <p class="desc">M.S. Computer Science</p>
-        </div>
-        <span class="meta">2025 – 2027</span>
-      </article>
-
-      <article class="card card-outline">
-        <div>
-          <img class="logo" src="images/logo_sjc.png" alt="">
-          <h3 class="title">St. Joseph's College New York</h3>
-          <p class="desc">B.S. Computer Science &amp; Mathematics</p>
-          <p class="desc">GPA 3.93 · President's Scholar</p>
-        </div>
-        <span class="meta">2018 – 2022</span>
-      </article>
-    </div>
-  </section>
   </main>
 </div>
-
-<footer class="contact" id="contact">
-  <div class="wrap">
-    <h2>Let's talk.</h2>
-    <div class="links">
-      <a href="mailto:sambhavshrestha111@gmail.com">sambhavshrestha111@gmail.com</a>
-      <a href="https://linkedin.com/in/sambhav101" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/Sambhav101" target="_blank" rel="noopener">GitHub</a>
-    </div>
-  </div>
-</footer>
-
-<script>
-  // The only script on the page: reveal the four collapsed project cards.
-  document.getElementById('show-all').addEventListener('click', function () {
-    var first = document.querySelector('#projects .card[hidden]');
-    document.querySelectorAll('#projects .card[hidden]').forEach(function (card) { card.hidden = false; });
-    this.hidden = true;
-    if (first) { first.tabIndex = -1; first.focus(); }
-  });
-</script>
-
 </body>
 </html>
