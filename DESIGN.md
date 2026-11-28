@@ -26,7 +26,8 @@ Success looks like:
 - Any JavaScript. The page ships none, and a test enforces it.
 - Scroll-triggered animation, flip cards, page-turn navigation, sound, visitor drawing. All were
   offered on 2026-11-28 and declined as "too much".
-- Removing the retired chatbot backend (`api/`, `vercel.json`). Tracked in issue #10.
+- A chatbot. The v2 widget went in v3 and its backend (`api/chat.js`, `vercel.json`) was deleted on
+  2026-11-28; both are in git history at `9227deb`.
 - Any framework or build step.
 
 ## Requirements & constraints
@@ -113,7 +114,7 @@ interaction to manage, and Vercel serves it as is.
 
 | Risk | Guard |
 |---|---|
-| Jokes land badly with a recruiter, or imply something untrue. | The user chose or wrote the Work notes. The project-note and GPA jokes were drafted by Claude and are listed below for the user to review. |
+| Jokes land badly with a recruiter, or imply something untrue. | The user chose or wrote the Work notes and confirmed every pen note on 2026-11-28. |
 | A description overstates a role. | See "Copy to confirm" below. |
 | Courier is harder to read than a text face, most of all in the narrow notes. | Body stays at 16px, notes at 14.5px; revisit if the user finds it tiring. |
 | Google Fonts blocked or slow. | Fallbacks are Courier New and a system cursive; layout does not depend on font metrics. |
@@ -136,18 +137,14 @@ Not covered by tests: how the page looks. Check changes in a browser.
 
 ## Open questions
 
-### Copy to confirm (user)
-- Meta: "owned inference infrastructure supporting model compression (pruning, quantization,
-  sparsification)". The résumé says "infrastructure support ... model optimization"; "owned" is
-  the stronger claim.
-- Tarifica: the typed line now says "Built 300+ web scrapers" (from the résumé); the older "refactored a legacy codebase
-  with logging, observability, and tests" was dropped because the résumé has no line for it. Restore it if true.
-- Amazon: "led a high-traffic service's migration to AWS". The user could not say for certain
-  what the service ran on before; reword if it was an AWS-to-AWS move.
-- Pen notes drafted by Claude and not yet edited by the user: all eight project notes, "the
-  missing 0.07 still bothers me", "I reply faster than my processor adds", "me (not to scale)",
-  and the Meta note. The fraud note's "99%" is a figure of speech, not a measured result.
+### Copy (confirmed by the user 2026-11-28)
+The user accepted the typed claims and every pen note as written. Worth knowing if they come up:
+- Meta says "owned inference infrastructure"; the résumé says "infrastructure support".
+- Amazon says "led a high-traffic service's migration to AWS"; the service was a legacy one moved when
+  the org joined AWS, and the user was unsure what it ran on before.
+- Tarifica no longer mentions the legacy-codebase refactor, which the résumé does not list.
+- The fraud note's "99%" is a figure of speech, not a measured result.
 
 ### Other
 - Raft/Paxos link still points at the GitHub profile root. Update when the repo exists.
-- Carried over: issues #10 (exposed `api/chat.js`), #11 (links dropped from v2), #12 (legacy CNAME).
+- Carried over: issues #11 (links dropped from v2), #12 (legacy CNAME).
