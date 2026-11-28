@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sambhav Shrestha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* PROTOTYPE 2, a living artwork: a new drawing for every visit, with the site as its wall text. */
+:root{
+  --wall:#eef0ee; --ink:#1c2430; --muted:#5d6570; --accent:#c8432b; /* accent is replaced per drawing */
+  --font:"EB Garamond",Garamond,Georgia,serif; --s:8px;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--wall);color:var(--ink);font-family:var(--font);font-size:20px;line-height:1.5}
+h1,h2,h3,p{margin:0;font-size:inherit;font-weight:400}
+a{color:inherit;text-decoration-color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:4px}
+a:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 calc(var(--s)*3)}
+
+/* the drawing and its label */
+.piece{margin:0}
+.piece canvas{display:block;width:100%;height:min(68vh,620px)}
+.label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:calc(var(--s)*2) calc(var(--s)*4);padding-top:calc(var(--s)*2.5)}
+.label p{max-width:27em;font-size:17px;color:var(--muted)}
+.label strong{display:block;font-weight:500;font-style:italic;font-size:20px;color:var(--ink)}
+.label button{font:inherit;font-size:17px;font-style:italic;padding:calc(var(--s)*.75) calc(var(--s)*2);border:1px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+.label button:hover{background:var(--ink);color:var(--wall)}
+
+/* intro */
+.intro{padding:calc(var(--s)*9) 0 calc(var(--s)*5)}
+.intro h1{font-size:clamp(52px,9vw,104px);font-style:italic;line-height:1;letter-spacing:-.01em}
+.intro p{max-width:30em;margin-top:calc(var(--s)*3);font-size:24px;line-height:1.4}
+.intro .links{display:flex;flex-wrap:wrap;gap:var(--s) calc(var(--s)*3.5);margin-top:calc(var(--s)*3)}
+
+/* wall text */
+.section{display:grid;grid-template-columns:200px minmax(0,1fr);padding:calc(var(--s)*4.5) 0;border-top:1px solid var(--ink)}
+.section>h2{font-style:italic;font-size:24px}
+.list{display:grid;gap:calc(var(--s)*3)}
+.list.two{grid-template-columns:1fr 1fr;column-gap:calc(var(--s)*6)}
+.entry h3{font-weight:500;font-size:22px}
+.entry .meta{font-style:italic;color:var(--muted);font-size:18px}
+.entry .desc{max-width:34em}
+.contact .email{font-size:clamp(22px,4vw,40px);font-style:italic;overflow-wrap:anywhere}
+.contact{padding-bottom:calc(var(--s)*12)}
+
+@media (max-width:760px){
+  .piece canvas{height:56vh}
+  .section{grid-template-columns:1fr;gap:calc(var(--s)*2)}
+  .list.two{grid-template-columns:1fr}
+  .intro{padding-top:calc(var(--s)*6)}
+  .intro p{font-size:21px}
+}
+</style>
+</head>
+<body>
+
+<figure class="piece">
+  <canvas id="drawing" role="img" aria-label="An abstract drawing of flowing lines around a coloured disc, generated for this visit"></canvas>
+  <figcaption class="wrap label">
+    <p><strong id="title">Untitled</strong><span id="made">Lines on screen.</span></p>
+    <button type="button" id="again">Draw another</button>
+  </figcaption>
+</figure>
+
+<div class="wrap">
+  <header class="intro" id="top">
+    <h1>Sambhav Shrestha</h1>
+    <p>Software engineer working on the infrastructure behind machine learning. Recently at Meta; now at Stony Brook for a master's in computer science.</p>
+    <nav class="links" aria-label="Contact and résumé">
+      <a href="mailto:sambhavshrestha111@gmail.com">Email me</a>
+      <a href="./resume.pdf">Résumé (PDF)</a>
+      <a href="https://linkedin.com/in/sambhav101">LinkedIn</a>
+      <a href="https://github.com/Sambhav101">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section" id="work">
+      <h2>Work</h2>
+      <div class="list">
+        <article class="entry">
+          <h3>Meta</h3>
+          <p class="meta">ML Infrastructure Engineer, via HCL Technologies. Mar 2024 – Jul 2025</p>
+          <p class="desc">Built Sherlock, an AI assistant that resolves ML-infrastructure questions on its own, plus the monitoring and tooling that keep model training and deployment running.</p>
+        </article>
+        <article class="entry">
+          <h3>Tarifica</h3>
+          <p class="meta">Software &amp; Data Engineer. Jun 2023 – Feb 2024</p>
+          <p class="desc">Built the pipelines that validate and route telecom pricing data into analytics, and refactored a legacy codebase with logging, observability, and tests.</p>
+        </article>
+        <article class="entry">
+          <h3>Amazon</h3>
+          <p class="meta">Software Development Engineer. Jul 2022 – Mar 2023</p>
+          <p class="desc">Operated production microservices and led a high-traffic service's migration to AWS.</p>
+        </article>
+        <article class="entry">
+          <h3>Microsoft Research</h3>
+          <p class="meta">Data Science Fellow, DS3. Jun – Jul 2021</p>
+          <p class="desc">Extended the Financial Times police complaints study with statistical models in R.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <h2>Projects</h2>
+      <div class="list two">
+        <article class="entry">
+          <h3>Sherlock</h3>
+          <p class="meta">LLaMA, RAG, PyTorch</p>
+          <p class="desc">An AI assistant built at Meta that answers engineers' ML-infrastructure questions. Internal to Meta.</p>
+        </article>
+        <article class="entry">
+          <h3><a href="https://github.com/Sambhav101/Argument-Quality-Ranking">Argument Quality Ranking</a></h3>
+          <p class="meta">Python, NLP</p>
+          <p class="desc">A model that ranks how well-made a written argument is.</p>
+        </article>
+        <article class="entry">
+          <h3><a href="https://github.com/Sambhav101">Raft / Paxos Consensus Simulator</a></h3>
+          <p class="meta">Go</p>
+          <p class="desc">Watch distributed systems agree, disagree, and recover from failures.</p>
+        </article>
+        <article class="entry">
+          <h3><a href="https://github.com/Sambhav101/Cache-enabled-Pipelined-MIPS-Processor">Pipelined MIPS Processor</a></h3>
+          <p class="meta">Verilog</p>
+          <p class="desc">A 32-bit five-stage CPU with caches, built from scratch.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="education">
+      <h2>Education</h2>
+      <div class="list two">
+        <article class="entry">
+          <h3>Stony Brook University</h3>
+          <p class="meta">2025 – 2027</p>
+          <p class="desc">M.S. Computer Science</p>
+        </article>
+        <article class="entry">
+          <h3>St. Joseph's College New York</h3>
+          <p class="meta">2018 – 2022</p>
+          <p class="desc">B.S. Computer Science &amp; Mathematics. GPA 3.93, President's Scholar.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="section contact" id="contact">
+    <h2>Contact</h2>
+    <a class="email" href="mailto:sambhavshrestha111@gmail.com">sambhavshrestha111@gmail.com</a>
+  </footer>
+</div>
+
+<script>
+// A flow-field drawing: thin lines follow a smooth random field and pass behind one coloured disc.
+// Everything comes from a single 32-bit seed, so each seed is one drawing.
+(function () {
+  var canvas = document.getElementById('drawing'), ctx = canvas.getContext('2d');
+  var ACCENTS = ['#c8432b', '#2b59c3', '#2e7d5b', '#b07a12'];
+  var INK = '#1c2430', WALL = '#eef0ee', STEPS = 230, STEP = 2.4;
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var seed, frame;
+
+  function prng(a) {                      // mulberry32
+    return function () {
+      a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function makeNoise(rand) {              // smooth 2-D value noise on a 64x64 lattice
+    var g = []; for (var i = 0; i < 4096; i++) g.push(rand());
+    function at(x, y) { return g[((y & 63) << 6) | (x & 63)]; }
+    function ease(t) { return t * t * (3 - 2 * t); }
+    return function (x, y) {
+      var xi = Math.floor(x), yi = Math.floor(y), u = ease(x - xi), v = ease(y - yi);
+      var top = at(xi, yi) + (at(xi + 1, yi) - at(xi, yi)) * u;
+      var bot = at(xi, yi + 1) + (at(xi + 1, yi + 1) - at(xi, yi + 1)) * u;
+      return top + (bot - top) * v;
+    };
+  }
+
+  function draw() {
+    cancelAnimationFrame(frame);
+    var w = canvas.clientWidth, h = canvas.clientHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var rand = prng(seed), noise = makeNoise(rand);
+    var accent = ACCENTS[Math.floor(rand() * ACCENTS.length)];
+    document.documentElement.style.setProperty('--accent', accent);
+    var scale = 0.0016 + rand() * 0.0012, turn = 2.5 + rand() * 2.5, drift = rand() * Math.PI * 2;
+    var r = Math.min(w, h) * (0.16 + rand() * 0.08);
+    var cx = w * (0.22 + rand() * 0.56), cy = h * (0.3 + rand() * 0.3);
+
+    ctx.fillStyle = WALL; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = accent; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+
+    var lines = [], count = Math.round(w * h / 620);
+    for (var i = 0; i < count; i++) lines.push({ x: rand() * w, y: rand() * h, accent: rand() < 0.07 });
+    ctx.lineWidth = 0.8; ctx.lineCap = 'round';
+
+    function advance() {
+      for (var pass = 0; pass < 2; pass++) {      // ink first, accent lines on top
+        ctx.strokeStyle = pass ? accent : INK; ctx.globalAlpha = pass ? 0.9 : 0.5; ctx.beginPath();
+        for (var i = 0; i < lines.length; i++) {
+          var p = lines[i]; if (p.accent !== !!pass) continue;
+          var a = noise(p.x * scale, p.y * scale) * Math.PI * turn + drift;
+          var nx = p.x + Math.cos(a) * STEP, ny = p.y + Math.sin(a) * STEP;
+          var behind = (nx - cx) * (nx - cx) + (ny - cy) * (ny - cy) < (r + 5) * (r + 5);
+          if (!behind && !pass) { ctx.moveTo(p.x, p.y); ctx.lineTo(nx, ny); }
+          if (!behind && pass) { ctx.moveTo(p.x, p.y); ctx.lineTo(nx, ny); }
+          p.x = nx; p.y = ny;
+        }
+        ctx.stroke();
+      }
+    }
+    var done = 0;
+    if (still) { for (; done < STEPS; done++) advance(); return; }
+    (function tick() { advance(); if (++done < STEPS) frame = requestAnimationFrame(tick); })();
+  }
+
+  function fresh() {
+    seed = crypto.getRandomValues(new Uint32Array(1))[0];
+    var now = new Date();
+    document.getElementById('title').textContent = 'Untitled, no. ' + seed.toLocaleString('en-US');
+    document.getElementById('made').textContent = 'Lines on screen. Drawn ' +
+      now.toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' }) + ' at ' +
+      now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) +
+      ' for whoever is reading this. One of about four billion; you are probably the only person who will see it.';
+    draw();
+  }
+  document.getElementById('again').addEventListener('click', fresh);
+  var lastWidth = window.innerWidth, timer;
+  window.addEventListener('resize', function () {   // same drawing, new size; ignore mobile toolbar height changes
+    if (window.innerWidth === lastWidth) return;
+    lastWidth = window.innerWidth; clearTimeout(timer); timer = setTimeout(draw, 200);
+  });
+  fresh();
+})();
+</script>
+</body>
+</html>

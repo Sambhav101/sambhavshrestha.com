@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sambhav Shrestha</title>
+<meta name="description" content="Sambhav Shrestha, software engineer working on the infrastructure behind machine learning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..700&display=swap" rel="stylesheet">
+<style>
+/* ---- tokens ---- */
+:root{
+  --paper:#f8f8f6; --ink:#1b1f2a; --muted:#646a78; --pen:#2443d6;
+  --font:"Literata",Georgia,"Times New Roman",serif;
+  --measure:1040px; --axis:72px; --s:8px;
+}
+
+/* ---- base ---- */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-variant-numeric:lining-nums;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul{margin:0;padding:0;font-weight:400;font-size:inherit}
+ul{list-style:none}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--pen);text-decoration-thickness:1.5px;text-underline-offset:4px}
+a:hover{color:var(--pen)}
+:focus-visible{outline:2px solid var(--pen);outline-offset:3px}
+.wrap{max-width:var(--measure);margin:0 auto;padding:0 calc(var(--s)*3)}
+.when{font-style:italic;color:var(--muted);font-size:15px}
+
+/* ---- intro ---- */
+.intro{padding:calc(var(--s)*11) 0 calc(var(--s)*9);text-align:center}
+.intro h1{font-size:clamp(44px,8vw,88px);font-weight:300;line-height:1;letter-spacing:-.02em}
+.intro p{max-width:31em;margin:calc(var(--s)*3.5) auto 0;font-size:20px;line-height:1.5}
+.intro .links{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s) calc(var(--s)*3.5);margin-top:calc(var(--s)*3.5)}
+
+/* ---- the line: places on the right, what was built there on the left ---- */
+.path{position:relative;padding:calc(var(--s)*5) 0}
+.path::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:var(--pen);transform-origin:top;animation:draw 1.6s cubic-bezier(.6,0,.2,1) both}
+@keyframes draw{from{transform:scaleY(0)}}
+.end{position:relative;text-align:center;line-height:1}
+.end span{display:inline-block;padding:var(--s) calc(var(--s)*1.5);background:var(--paper);font-style:italic;color:var(--pen)}
+.sides{display:grid;grid-template-columns:minmax(0,1fr) var(--axis) minmax(0,1fr);margin-top:calc(var(--s)*4)}
+.sides h2{font-style:italic;color:var(--muted)}
+.sides h2:first-child{justify-self:end;width:100%;max-width:23em}
+.sides h2:last-child{grid-column:3}
+
+.stop{position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--axis) minmax(0,1fr);padding:calc(var(--s)*3.5) 0}
+.stop::before{content:"";grid-column:2;grid-row:1;justify-self:center;width:13px;height:13px;margin-top:.5em;border-radius:50%;background:var(--paper);border:2px solid var(--pen);position:relative}
+.stop.job::before{background:var(--pen)}
+.place{grid-column:3;grid-row:1}
+.place h3{font-size:22px;font-weight:600;line-height:1.3}
+.place .role{color:var(--muted)}
+.place .desc{margin-top:calc(var(--s)*.75);max-width:27em}
+.built{grid-column:1;grid-row:1;justify-self:end;width:100%;max-width:23em;display:grid;gap:calc(var(--s)*2.5);align-content:start}
+.built h3{font-weight:600}
+.built .with{font-style:italic;color:var(--muted);font-size:15px}
+
+/* ---- contact ---- */
+.contact{padding:calc(var(--s)*7) 0 calc(var(--s)*12);text-align:center}
+.contact .email{font-size:clamp(17px,3.4vw,32px);font-weight:300;overflow-wrap:anywhere}
+
+/* ---- one breakpoint: line moves to the left edge, projects tuck under their place ---- */
+@media (max-width:760px){
+  .intro{padding:calc(var(--s)*7) 0 calc(var(--s)*6);text-align:left}
+  .intro p{margin-left:0;font-size:18px}
+  .intro .links{justify-content:flex-start}
+  .path::before{left:6px}
+  .end{text-align:left}
+  .end span{padding-left:0;margin-left:-2px}
+  .sides{display:none}
+  .stop{grid-template-columns:13px minmax(0,1fr);column-gap:calc(var(--s)*2.5)}
+  .stop::before{grid-column:1}
+  .place{grid-column:2}
+  .built{grid-column:2;grid-row:2;max-width:none;margin-top:calc(var(--s)*2.5);padding-left:calc(var(--s)*2);border-left:1px solid var(--muted)}
+  .contact{text-align:left}
+}
+
+@media (prefers-reduced-motion:reduce){.path::before{animation:none}}
+@media print{.path::before{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="intro" id="top">
+    <h1>Sambhav Shrestha</h1>
+    <p>Software engineer working on the infrastructure behind machine learning. Recently at Meta; now at Stony Brook for a master's in computer science.</p>
+    <nav class="links" aria-label="Contact and résumé">
+      <a href="mailto:sambhavshrestha111@gmail.com">Email me</a>
+      <a href="./resume.pdf">Résumé (PDF)</a>
+      <a href="https://linkedin.com/in/sambhav101">LinkedIn</a>
+      <a href="https://github.com/Sambhav101">GitHub</a>
+    </nav>
+  </header>
+
+  <main class="path">
+    <p class="end"><span>Now</span></p>
+    <div class="sides" aria-hidden="true">
+      <h2>What I built there</h2>
+      <h2>Where I was</h2>
+    </div>
+
+    <section class="stop school">
+      <div class="place">
+        <h3>Stony Brook University</h3>
+        <p class="role">M.S. Computer Science</p>
+        <p class="when">2025 – 2027</p>
+      </div>
+      <ul class="built">
+        <li>
+          <h3><a href="https://github.com/Sambhav101/Argument-Quality-Ranking">Argument Quality Ranking</a></h3>
+          <p>A model that ranks how well-made a written argument is.</p>
+          <p class="with">Python, NLP</p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/Sambhav101/CSE_590_03_VLM">Frequency Prior for Image Generation</a></h3>
+          <p>Replacing attention with a frequency-based prior in image generation models.</p>
+          <p class="with">PyTorch</p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/Sambhav101">Raft / Paxos Consensus Simulator</a></h3>
+          <p>Watch distributed systems agree, disagree, and recover from failures.</p>
+          <p class="with">Go</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="stop job">
+      <div class="place">
+        <h3>Meta</h3>
+        <p class="role">ML Infrastructure Engineer, via HCL Technologies</p>
+        <p class="when">Mar 2024 – Jul 2025</p>
+        <p class="desc">Built the monitoring and tooling that keep model training and deployment running.</p>
+      </div>
+      <ul class="built">
+        <li>
+          <h3>Sherlock</h3>
+          <p>An AI assistant that answers engineers' ML-infrastructure questions on its own, trained on internal forum data. Internal to Meta.</p>
+          <p class="with">LLaMA, RAG, PyTorch</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="stop job">
+      <div class="place">
+        <h3>Tarifica</h3>
+        <p class="role">Software &amp; Data Engineer</p>
+        <p class="when">Jun 2023 – Feb 2024</p>
+        <p class="desc">Built the pipelines that validate and route telecom pricing data into analytics, and refactored a legacy codebase with logging, observability, and tests.</p>
+      </div>
+    </section>
+
+    <section class="stop job">
+      <div class="place">
+        <h3>Amazon</h3>
+        <p class="role">Software Development Engineer</p>
+        <p class="when">Jul 2022 – Mar 2023</p>
+        <p class="desc">Operated production microservices and led a high-traffic service's migration to AWS.</p>
+      </div>
+    </section>
+
+    <section class="stop job">
+      <div class="place">
+        <h3>Microsoft Research</h3>
+        <p class="role">Data Science Fellow, DS3</p>
+        <p class="when">Jun – Jul 2021</p>
+        <p class="desc">Extended the Financial Times police complaints study with statistical models in R.</p>
+      </div>
+      <ul class="built">
+        <li>
+          <h3><a href="https://github.com/msr-ds3/officer-complaints-2021-group-6">Police Complaints Analysis</a></h3>
+          <p>Race and gender patterns in police complaints across NYC, Chicago, and Philadelphia.</p>
+          <p class="with">R</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="stop school">
+      <div class="place">
+        <h3>St. Joseph's College New York</h3>
+        <p class="role">B.S. Computer Science &amp; Mathematics</p>
+        <p class="when">2018 – 2022</p>
+        <p class="desc">GPA 3.93, President's Scholar.</p>
+      </div>
+      <ul class="built">
+        <li>
+          <h3><a href="https://github.com/Sambhav101/Cache-enabled-Pipelined-MIPS-Processor">Pipelined MIPS Processor</a></h3>
+          <p>A 32-bit five-stage CPU with caches, built from scratch.</p>
+          <p class="with">Verilog</p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/Sambhav101/Stocks-Prediction-Using-LSTM">Stock Price Prediction</a></h3>
+          <p>An LSTM that forecasts stock prices from historical data.</p>
+          <p class="with">Python</p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/Sambhav101/Credit-Card-Fraud-Detection">Credit Card Fraud Detection</a></h3>
+          <p>Catching rare fraudulent transactions in an imbalanced dataset with XGBoost and SMOTE.</p>
+          <p class="with">R</p>
+        </li>
+      </ul>
+    </section>
+
+    <p class="end"><span>2018</span></p>
+  </main>
+
+  <footer class="contact" id="contact">
+    <a class="email" href="mailto:sambhavshrestha111@gmail.com">sambhavshrestha111@gmail.com</a>
+  </footer>
+
+</div>
+</body>
+</html>
