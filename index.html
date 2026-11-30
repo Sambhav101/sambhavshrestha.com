@@ -31,7 +31,6 @@ a:hover{color:var(--pen)}
 .doodle.fill{fill:var(--pen)}
 .doodle.thin{stroke-width:1.8}
 .doodle.paper{fill:var(--card)}
-.doodle.inv{stroke:var(--card)}
 .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s .2s ease-out forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 mark{background:linear-gradient(104deg,transparent .4em,var(--marker) .5em,var(--marker) calc(100% - .5em),transparent calc(100% - .3em));padding:0 .5em;margin:0 -.5em;color:inherit;font-weight:700}
@@ -113,7 +112,7 @@ mark{background:linear-gradient(104deg,transparent .4em,var(--marker) .5em,var(-
   .card .pic{height:104px}
   .last{grid-template-columns:1fr;gap:0}
 }
-@media (max-width:430px){.wall{grid-template-columns:1fr}}
+@media (max-width:430px){.wall{grid-template-columns:1fr}.card:nth-child(n+5){display:none}}
 @media (prefers-reduced-motion:reduce){.draw{animation:none;stroke-dashoffset:0}.intro .links a{transition:none}}
 </style>
 </head>
@@ -130,13 +129,13 @@ mark{background:linear-gradient(104deg,transparent .4em,var(--marker) .5em,var(-
 
   <!-- one doodle per project, all on a 120 x 70 board -->
   <symbol id="d-sherlock" viewBox="0 0 120 70"><circle class="doodle" cx="52" cy="30" r="20"/><path class="doodle" d="M67 44 L88 64"/><path class="doodle thin" d="M46 25 c0 -9 13 -9 13 -1 c0 6 -7 5 -7 11 M52 41 v1"/></symbol>
+  <symbol id="d-drone" viewBox="0 0 120 70"><rect class="doodle" x="30" y="20" width="24" height="11" rx="4"/><path class="doodle" d="M31 23 L15 15 M53 23 L69 15 M35 31 l-4 8 M49 31 l4 8"/><ellipse class="doodle thin" cx="15" cy="12" rx="12" ry="3"/><ellipse class="doodle thin" cx="69" cy="12" rx="12" ry="3"/><path class="doodle thin" stroke-dasharray="4 6" d="M52 36 L88 46"/><circle class="doodle" cx="99" cy="38" r="5"/><path class="doodle" d="M99 43 L98 57 l-6 10 M98 57 l7 10 M91 50 L106 48"/></symbol>
   <symbol id="d-argument" viewBox="0 0 120 70"><path class="doodle" d="M10 10 h46 v26 h-28 l-10 10 v-10 h-8 z"/><path class="doodle" d="M66 26 h44 v26 h-8 v10 l-10 -10 h-26 z"/><path class="doodle thin" d="M20 20 h26 M20 27 h16 M78 40 l6 6 l14 -14"/></symbol>
   <symbol id="d-raft" viewBox="0 0 120 70"><path class="doodle thin" d="M60 10 L92 30 L80 60 L40 60 L28 30 Z M60 10 L80 60 M60 10 L40 60 M28 30 L92 30 M28 30 L80 60 M92 30 L40 60"/><circle class="doodle fill" cx="60" cy="10" r="7"/><circle class="doodle paper" cx="92" cy="30" r="6"/><circle class="doodle paper" cx="80" cy="60" r="6"/><circle class="doodle paper" cx="40" cy="60" r="6"/><circle class="doodle paper" cx="28" cy="30" r="6"/></symbol>
   <symbol id="d-mips" viewBox="0 0 120 70"><rect class="doodle" x="38" y="13" width="44" height="44" rx="3"/><rect class="doodle thin" x="50" y="25" width="20" height="20"/><path class="doodle thin" d="M46 13 v-9 M60 13 v-9 M74 13 v-9 M46 57 v9 M60 57 v9 M74 57 v9 M38 22 h-10 M38 35 h-10 M38 48 h-10 M82 22 h10 M82 35 h10 M82 48 h10"/></symbol>
   <symbol id="d-frequency" viewBox="0 0 120 70"><path class="doodle" d="M8 24 C 22 0, 36 0, 50 24 S 78 48, 92 24 S 106 8, 112 14"/><path class="doodle thin" d="M8 52 q5 -14 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0"/></symbol>
   <symbol id="d-stock" viewBox="0 0 120 70"><path class="doodle" d="M14 6 V60 H112"/><path class="doodle" d="M20 50 L34 38 L44 46 L58 26 L68 34 L78 20"/><path class="doodle thin" stroke-dasharray="4 6" d="M78 20 L90 24 L104 8"/></symbol>
   <symbol id="d-police" viewBox="0 0 120 70"><path class="doodle" d="M14 6 V60 H112"/><rect class="doodle" x="26" y="34" width="16" height="26"/><rect class="doodle fill" x="54" y="16" width="16" height="44"/><rect class="doodle" x="82" y="42" width="16" height="18"/></symbol>
-  <symbol id="d-fraud" viewBox="0 0 120 70"><rect class="doodle" x="18" y="12" width="74" height="46" rx="5"/><path class="doodle" d="M18 26 L92 27"/><path class="doodle thin" d="M28 44 l22 1"/><circle class="doodle fill" cx="96" cy="50" r="14"/><path class="doodle inv" d="M95 41 l2 10 M96 57 l1 1"/></symbol>
 </svg>
 
 <div class="page">
@@ -219,6 +218,13 @@ mark{background:linear-gradient(104deg,transparent .4em,var(--marker) .5em,var(-
           <p class="hand">no pipe, no hat, decent at deduction</p>
         </article>
         <article class="card">
+          <svg class="pic" aria-hidden="true"><use href="#d-drone"/></svg>
+          <h3><a href="https://github.com/Sambhav101/scenic-drone-simulator">Scenic Drone Simulator</a></h3>
+          <p class="with">Scenic, Webots, Python</p>
+          <p class="what">Sampling random city scenes to find where a drone following a moving target breaks its safety rules.</p>
+          <p class="hand">relax. it only follows simulated people. so far.</p>
+        </article>
+        <article class="card">
           <svg class="pic" aria-hidden="true"><use href="#d-argument"/></svg>
           <h3><a href="https://github.com/Sambhav101/Argument-Quality-Ranking">Argument Quality Ranking</a></h3>
           <p class="with">Python, NLP</p>
@@ -259,13 +265,6 @@ mark{background:linear-gradient(104deg,transparent .4em,var(--marker) .5em,var(-
           <p class="with">R</p>
           <p class="what">Race and gender patterns in police complaints across NYC, Chicago, and Philadelphia, at Microsoft Research.</p>
           <p class="hand">no joke on this one.</p>
-        </article>
-        <article class="card">
-          <svg class="pic" aria-hidden="true"><use href="#d-fraud"/></svg>
-          <h3><a href="https://github.com/Sambhav101/Credit-Card-Fraud-Detection">Credit Card Fraud Detection</a></h3>
-          <p class="with">R</p>
-          <p class="what">Catching rare fraudulent transactions in an imbalanced dataset with XGBoost and SMOTE.</p>
-          <p class="hand">99% accurate by always guessing "not fraud". the last 1% was the project.</p>
         </article>
       </div>
     </section>
