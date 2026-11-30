@@ -11,13 +11,13 @@
 <style>
 /* Sketchbook (v4). Tokens and rules: DESIGN.md. Typed text is the résumé; blue pen is commentary. */
 :root{
-  --paper:#fcfbf6; --dot:#cfd3da; --card:#ffffff; --type:#23262c; --soft:#5a5f6b; --pen:#1f3fbf; --marker:#ffe45c;
+  --paper:#fcfbf6; --dot:#cfd3da; --grid:24px; --card:#ffffff; --type:#23262c; --soft:#5a5f6b; --pen:#1f3fbf; --marker:#ffe45c;
   --typed:"Courier Prime","Courier New",monospace; --hand:"Nanum Pen Script","Comic Sans MS",cursive;
   --s:8px; --lift:0 1px 2px #0003,0 3px 8px #0001;
 }
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;color:var(--type);font-family:var(--typed);font-size:16px;line-height:1.5;
-  background:var(--paper) radial-gradient(var(--dot) 1.2px,transparent 1.3px) 0 0/24px 24px}
+  background:var(--paper) radial-gradient(var(--dot) 1.2px,transparent 1.3px) 0 0/var(--grid) var(--grid)}
 h1,h2,h3,p{margin:0;font-size:inherit;font-weight:400}
 img{display:block}
 a{color:inherit;text-decoration-color:var(--pen);text-decoration-thickness:2px;text-underline-offset:4px}
@@ -103,6 +103,7 @@ mark{background:linear-gradient(104deg,transparent .4em,var(--marker) .5em,var(-
   .wall{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:640px){
+  :root{--dot:#e3e5e7;--grid:32px}
   .intro{grid-template-columns:1fr;padding-top:calc(var(--s)*4)}
   .wave{display:none}
   .job{grid-template-columns:44px minmax(0,1fr);column-gap:calc(var(--s)*1.5)}

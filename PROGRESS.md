@@ -6,7 +6,7 @@ Last updated 2026-11-30 UTC. v4 sketchbook is live on sambhavshrestha.com.
 - v4 sketchbook is `index.html` on `main`, no JavaScript. Merged in PR #14, live and checked.
 - `DESIGN.md` is the v4 spec. All copy (typed claims and pen notes) was confirmed by the user on 2026-11-28;
   the Scenic Drone note was added and shipped at the user's go-ahead on 2026-11-30.
-- Smoke suite: 25 tests, passing locally and in CI on PR #18 (2026-11-30).
+- Smoke suite: 27 tests (25 on `main`), passing locally and in CI on PR #18 (2026-11-30).
 - Chatbot backend removed (PR #15): `api/chat.js`, `vercel.json`, `.env.example`. Live `/api/chat` is 404, issue #10 closed.
   The user deleted the key from Vercel and the local `.env`.
 - Issue #13 (the build) closed. Merged branches deleted locally and on GitHub.
@@ -15,8 +15,9 @@ Last updated 2026-11-30 UTC. v4 sketchbook is live on sambhavshrestha.com.
   Live HTML checked after the merge: new note and phone rule present, fraud note gone.
 
 ## In flight
-- Nothing. This file's own update sits on local branch `chore/wrap-2026-11-30` (not pushed) until it
-  goes in with the next PR. Merged branch `feat/scenic-drone-note` and old local
+- Dot grid on small screens (640px and below): lighter (`--dot` #e3e5e7) and sparser (`--grid` 32px).
+  On branch `feat/phone-dot-grid`, PR opened 2026-11-30 at the user's "ship it"; live once it merges.
+  Tests pass; checked at 375px. Merged branch `feat/scenic-drone-note` and old local
   `chore/wrap-2026-11-28` are not deleted yet.
 
 ## Next
