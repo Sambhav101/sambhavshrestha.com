@@ -74,7 +74,7 @@ disappears under `#rough`. Slant it by a unit or draw it as part of a larger pat
 ### Behaviour
 
 - No JavaScript.
-- Breakpoints: 1120px (work notes tuck under their rows), 1060px (notes wall goes 2 across), 640px (stick figure
+- Breakpoints: 1120px (work notes tuck under their rows), 1060px (notes wall goes 2 across), 640px (lighter and sparser dot grid, stick figure
   hidden, smaller stickers, school and contact stack), 430px (notes wall 1 across, and notes 5 to 8 are hidden: with no script there is no way to reveal
   them on a phone, so order the wall with the four that matter most first).
 
@@ -85,7 +85,8 @@ None. Content is inline HTML.
 ## Visual system
 
 ```
---paper:  #fcfbf6   page            --dot:    #cfd3da   dot grid
+--paper:  #fcfbf6   page            --dot:    #cfd3da   dot grid, --grid: 24px apart
+                                    (640px and below: --dot #e3e5e7, --grid 32px)
 --card:   #ffffff   stickers, tags  --type:   #23262c   typed text
 --soft:   #5a5f6b   dates, tech     --pen:    #1f3fbf   everything handwritten or drawn
 --marker: #ffe45c   highlighter and the Résumé tag
@@ -131,7 +132,7 @@ Vercel deploys production.
 
 `npm test` runs `tests/smoke.spec.js` (Playwright, page opened from disk): title and no console
 errors, the five section ids, 4 + 2 job rows, 8 project notes visible with JavaScript off (4 at 390px and 430px, 8 at 431px), no
-`<script>` on the page, every `<use>` resolves, no horizontal scroll at eleven widths including both sides of every breakpoint, no flat stroke that the wobble filter would erase, logos
+`<script>` on the page, every `<use>` resolves, the lighter 32px dot grid at 640px and the normal 24px one at 641px, no horizontal scroll at eleven widths including both sides of every breakpoint, no flat stroke that the wobble filter would erase, logos
 resolve and are at most 160px, links are well formed, keyboard focus is visible, and the underline
 is fully drawn under reduced motion. GitHub Actions runs it on every push and PR.
 

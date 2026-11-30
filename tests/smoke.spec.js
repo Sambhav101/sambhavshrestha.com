@@ -52,6 +52,17 @@ for (const [width, count] of [[390, 4], [430, 4], [431, 8]]) {
   });
 }
 
+// The dot grid is fainter and wider apart on small screens, where it crowds the text.
+for (const [width, grid, dot] of [[640, '32px 32px', 'rgb(227, 229, 231)'], [641, '24px 24px', 'rgb(207, 211, 218)']]) {
+  test(`dot grid is ${grid.split(' ')[0]} apart at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await open(page);
+    const bg = await page.evaluate(() => { const s = getComputedStyle(document.body); return { size: s.backgroundSize, image: s.backgroundImage }; });
+    expect(bg.size).toBe(grid);
+    expect(bg.image).toContain(dot);
+  });
+}
+
 test('the page ships no script', async ({ page }) => {
   await open(page);
   await expect(page.locator('script')).toHaveCount(0);
