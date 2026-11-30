@@ -1,24 +1,25 @@
 # PROGRESS
 
-Last updated 2026-11-30 UTC. v4 sketchbook is live on sambhavshrestha.com; the project swap below is in an open PR, not live yet.
+Last updated 2026-11-30 UTC. v4 sketchbook is live on sambhavshrestha.com.
 
 ## Done
 - v4 sketchbook is `index.html` on `main`, no JavaScript. Merged in PR #14, live and checked.
 - `DESIGN.md` is the v4 spec. All copy (typed claims and pen notes) was confirmed by the user on 2026-11-28;
   the Scenic Drone note was added and shipped at the user's go-ahead on 2026-11-30.
-- Smoke suite: 25 tests, passing locally (2026-11-30) and in CI as of PR #15.
+- Smoke suite: 25 tests, passing locally and in CI on PR #18 (2026-11-30).
 - Chatbot backend removed (PR #15): `api/chat.js`, `vercel.json`, `.env.example`. Live `/api/chat` is 404, issue #10 closed.
   The user deleted the key from Vercel and the local `.env`.
 - Issue #13 (the build) closed. Merged branches deleted locally and on GitHub.
+- PR #18 (merged 2026-11-30, `758c723`): Scenic Drone Simulator replaces Credit Card Fraud Detection as
+  the 2nd note (new `#d-drone` doodle), and phones (430px and below) show only the first four notes.
+  Live HTML checked after the merge: new note and phone rule present, fraud note gone.
 
 ## In flight
-- Projects wall: Credit Card Fraud Detection removed, Scenic Drone Simulator added as the 2nd note
-  (new `#d-drone` doodle). Phones now show only the first four notes.
-  On branch `feat/scenic-drone-note`, PR opened 2026-11-30; the live site still shows the fraud note
-  until it merges. Smoke suite passes; checked in the browser.
+- Nothing. This file's own update sits on local branch `chore/wrap-2026-11-30` (not pushed) until it
+  goes in with the next PR. Merged branch `feat/scenic-drone-note` and old local
+  `chore/wrap-2026-11-28` are not deleted yet.
 
 ## Next
-- Merge the `feat/scenic-drone-note` PR once CI is green, then check the live site.
 - Undecided: an "elsewhere" strip under Projects for kritive.com, Letterphile and Chungi once they
   ship, and a note for noise schedule recovery (`DESIGN.md` → "Other"). Not built, no issue filed yet.
 
