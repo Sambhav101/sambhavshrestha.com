@@ -43,6 +43,15 @@ test('all eight project notes are visible without JavaScript', async ({ browser 
   await context.close();
 });
 
+// One note per row makes the phone page long, so only the first four show at 430px and below.
+for (const [width, count] of [[390, 4], [430, 4], [431, 8]]) {
+  test(`${count} project notes are visible at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await open(page);
+    await expect(page.locator('#projects .card:visible')).toHaveCount(count);
+  });
+}
+
 test('the page ships no script', async ({ page }) => {
   await open(page);
   await expect(page.locator('script')).toHaveCount(0);

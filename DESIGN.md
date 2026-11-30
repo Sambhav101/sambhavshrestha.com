@@ -33,7 +33,8 @@ Success looks like:
 ## Requirements & constraints
 
 - Single `index.html`, no build, served statically by Vercel at sambhavshrestha.com.
-- Content that must survive: 4 roles, 8 projects, 2 degrees, contact links, résumé link.
+- Content that must survive: 4 roles, 8 projects (the first 4 only at 430px and below, by the user's
+  call on 2026-11-30 to shorten the phone page), 2 degrees, contact links, résumé link.
 - Works at 390px with no horizontal scroll.
 - External dependency: Google Fonts only (Courier Prime, Nanum Pen Script).
 - Motion: one load animation (the underline under the name draws itself) and a hover response
@@ -47,7 +48,7 @@ Success looks like:
 |---|---|---|
 | Intro (`#top`) | Handwritten name with drawn underline, one-paragraph intro, four link tags (Résumé first, in yellow), waving stick figure. | `.intro`, `.links`, `.wave` |
 | Work (`#work`) | Four rows: logo sticker, highlighted company + role, dates, one or two lines, pen note. | `.section` + `.job` + `.note` |
-| Projects (`#projects`) | Eight sticky notes, 4 across: doodle, title (linked), tech, one line, pen note. | `.section` + `.wall` + `.card` |
+| Projects (`#projects`) | Eight sticky notes, 4 across: doodle, title (linked), tech, one line, pen note. Phones show the first four. | `.section` + `.wall` + `.card` |
 | Education (`#education`) | Two rows, same component as Work. | `.section` + `.job` |
 | Contact (`#contact`) | "say hi:", email, LinkedIn, GitHub. Shares the last row with Education. A labelled `<section>`, not a footer, so it stays a landmark inside `<main>`. | `.bye` |
 
@@ -74,7 +75,8 @@ disappears under `#rough`. Slant it by a unit or draw it as part of a larger pat
 
 - No JavaScript.
 - Breakpoints: 1120px (work notes tuck under their rows), 1060px (notes wall goes 2 across), 640px (stick figure
-  hidden, smaller stickers, school and contact stack), 430px (notes wall 1 across).
+  hidden, smaller stickers, school and contact stack), 430px (notes wall 1 across, and notes 5 to 8 are hidden: with no script there is no way to reveal
+  them on a phone, so order the wall with the four that matter most first).
 
 ### Data model
 
@@ -128,7 +130,7 @@ Vercel deploys production.
 ## Testing
 
 `npm test` runs `tests/smoke.spec.js` (Playwright, page opened from disk): title and no console
-errors, the five section ids, 4 + 2 job rows, 8 project notes visible with JavaScript off, no
+errors, the five section ids, 4 + 2 job rows, 8 project notes visible with JavaScript off (4 at 390px and 430px, 8 at 431px), no
 `<script>` on the page, every `<use>` resolves, no horizontal scroll at eleven widths including both sides of every breakpoint, no flat stroke that the wobble filter would erase, logos
 resolve and are at most 160px, links are well formed, keyboard focus is visible, and the underline
 is fully drawn under reduced motion. GitHub Actions runs it on every push and PR.
@@ -143,8 +145,23 @@ The user accepted the typed claims and every pen note as written. Worth knowing 
 - Amazon says "led a high-traffic service's migration to AWS"; the service was a legacy one moved when
   the org joined AWS, and the user was unsure what it ran on before.
 - Tarifica no longer mentions the legacy-codebase refactor, which the résumé does not list.
-- The fraud note's "99%" is a figure of speech, not a measured result.
+
+The Scenic Drone Simulator note was added 2026-11-30 in place of Credit Card Fraud Detection (the
+fraud note is in git history at `e33a672`). The title and typed line are Claude's drafts from the repo
+README, shipped as drafted at the user's go-ahead; the user picked the pen line:
+- Title "Scenic Drone Simulator" follows the repo name; the README's own title is "Falsification and
+  Hybrid Reachability with Scenic".
+- Typed line: "Sampling random city scenes to find where a person-following drone breaks its safety
+  rules." It leaves out the vacuum replication, STL scoring, and that it is a CSE 510 course project.
+- Pen line: "relax. it only follows simulated people. so far." Picked by the user on 2026-11-30 from a
+  list of darker options about being tracked by a drone (the pedestrian is Webots' simulated model).
+- Solo project (the user, 2026-11-30). The repo README says "we" and "ours"; the user will reword it
+  there. No team credit is needed on the note.
 
 ### Other
 - Raft/Paxos link still points at the GitHub profile root. Update when the repo exists.
 - Carried over: issues #11 (links dropped from v2), #12 (legacy CNAME).
+- Asked 2026-11-30, not decided: a small "elsewhere" strip under Projects for shipped products
+  (kritive.com, Letterphile, Chungi), and where a noise-schedule-recovery project would go. Nothing is
+  built. Constraints it has to meet: the 2.5-screen goal, "new decoration must replace something",
+  and the link test's allowlist (github.com, linkedin.com, mailto, résumé only).
