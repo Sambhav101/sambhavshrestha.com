@@ -151,8 +151,9 @@ fraud note is in git history at `e33a672`). The title and typed line are Claude'
 README, shipped as drafted at the user's go-ahead; the user picked the pen line:
 - Title "Scenic Drone Simulator" follows the repo name; the README's own title is "Falsification and
   Hybrid Reachability with Scenic".
-- Typed line: "Sampling random city scenes to find where a person-following drone breaks its safety
-  rules." It leaves out the vacuum replication, STL scoring, and that it is a CSE 510 course project.
+- Typed line: "Sampling random city scenes to find where a drone following a moving target breaks its
+  safety rules." "Moving target" is the user's wording (2026-11-30); the target is a walking person,
+  which the pen line and doodle show. It leaves out the vacuum replication, STL scoring, and that it is a CSE 510 course project.
 - Pen line: "relax. it only follows simulated people. so far." Picked by the user on 2026-11-30 from a
   list of darker options about being tracked by a drone (the pedestrian is Webots' simulated model).
 - Solo project (the user, 2026-11-30). The repo README says "we" and "ours"; the user will reword it
