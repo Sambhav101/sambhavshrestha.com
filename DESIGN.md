@@ -160,10 +160,19 @@ README, shipped as drafted at the user's go-ahead; the user picked the pen line:
 - Solo project (the user, 2026-11-30). The repo README says "we" and "ours"; the user will reword it
   there. No team credit is needed on the note.
 
+The Noise Schedule Recovery note was added 2026-12-21 in 3rd place, and Police Complaints Analysis
+was removed (in git history before this change), both at the user's request. Title, typed line and pen
+line are Claude's drafts from the repo README; the user picked the pen line from a list:
+- Title "Noise Schedule Recovery"; the README's title is "Recovering a Diffusion Model's Hidden Noise
+  Schedule, Output Type, Time Scaling and Mixing by Probing". CSE 527 course project.
+- Typed line leaves out output type, time scaling and mixing, which the method also recovers.
+- Pen line: "like guessing a recipe by tasting the cake", picked by the user 2026-12-21.
+- With Police Complaints gone, the MSR work row is the only mention of that study.
+- Raft/Paxos is now 5th, so phones no longer show its profile-root link.
+
 ### Other
 - Raft/Paxos link still points at the GitHub profile root. Update when the repo exists.
 - Carried over: issues #11 (links dropped from v2), #12 (legacy CNAME).
 - Asked 2026-11-30, not decided: a small "elsewhere" strip under Projects for shipped products
-  (kritive.com, Letterphile, Chungi), and where a noise-schedule-recovery project would go. Nothing is
-  built. Constraints it has to meet: the 2.5-screen goal, "new decoration must replace something",
+  (kritive.com, Letterphile, Chungi). Nothing is built. Constraints it has to meet: the 2.5-screen goal, "new decoration must replace something",
   and the link test's allowlist (github.com, linkedin.com, mailto, résumé only).
