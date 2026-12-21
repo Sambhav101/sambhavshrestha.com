@@ -162,11 +162,11 @@ README, shipped as drafted at the user's go-ahead; the user picked the pen line:
 
 The Noise Schedule Recovery note was added 2026-12-21 in 3rd place, and Police Complaints Analysis
 was removed (in git history before this change), both at the user's request. Title, typed line and pen
-line are Claude's drafts from the repo README, not yet confirmed by the user:
+line are Claude's drafts from the repo README; the user picked the pen line from a list:
 - Title "Noise Schedule Recovery"; the README's title is "Recovering a Diffusion Model's Hidden Noise
   Schedule, Output Type, Time Scaling and Mixing by Probing". CSE 527 course project.
 - Typed line leaves out output type, time scaling and mixing, which the method also recovers.
-- Pen line: "the config file was optional all along" (the method recovers what a config file stores).
+- Pen line: "like guessing a recipe by tasting the cake", picked by the user 2026-12-21.
 - With Police Complaints gone, the MSR work row is the only mention of that study.
 - Raft/Paxos is now 5th, so phones no longer show its profile-root link.
 
