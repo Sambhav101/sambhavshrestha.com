@@ -15,6 +15,9 @@ Last updated 2026-11-30 UTC. v4 sketchbook is live on sambhavshrestha.com.
   Live HTML checked after the merge: new note and phone rule present, fraud note gone.
 
 ## In flight
+- Noise Schedule Recovery note added 3rd on the wall, Police Complaints removed (`#d-schedule` doodle,
+  `#d-police` deleted). Branch `feat/schedule-recovery-note`, PR opened 2026-12-21. 27 tests pass;
+  checked in the browser. Copy is Claude's draft, unconfirmed (DESIGN.md → "Copy").
 - Dot grid on small screens (640px and below): lighter (`--dot` #e3e5e7) and sparser (`--grid` 32px).
   On branch `feat/phone-dot-grid`, PR opened 2026-11-30 at the user's "ship it"; live once it merges.
   Tests pass; checked at 375px. Merged branch `feat/scenic-drone-note` and old local
