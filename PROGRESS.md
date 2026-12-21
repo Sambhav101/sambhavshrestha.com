@@ -1,6 +1,6 @@
 # PROGRESS
 
-Last updated 2026-11-30 UTC. v4 sketchbook is live on sambhavshrestha.com.
+Last updated 2026-12-21 UTC. v4 sketchbook is live on sambhavshrestha.com.
 
 ## Done
 - v4 sketchbook is `index.html` on `main`, no JavaScript. Merged in PR #14, live and checked.
@@ -15,6 +15,10 @@ Last updated 2026-11-30 UTC. v4 sketchbook is live on sambhavshrestha.com.
   Live HTML checked after the merge: new note and phone rule present, fraud note gone.
 
 ## In flight
+- Résumé projects updated on branch `feat/resume-projects`, PR opened 2026-12-21: added Diffusion Noise Schedule Recovery
+  and Scenic Drone Simulator, removed Frequency Prior, Raft/Paxos and Argument Quality; Kritive added last; Microsoft entry now "Microsoft Research, Research Intern"
+  (site still says "Data Science Fellow", DS3); Diffusers added to skills. PDF rebuilt, one page.
+  The website's project notes are unchanged (still list Frequency Prior and Raft/Paxos).
 - Noise Schedule Recovery note added 3rd on the wall, Police Complaints removed (`#d-schedule` doodle,
   `#d-police` deleted). Branch `feat/schedule-recovery-note`, PR opened 2026-12-21. 27 tests pass;
   checked in the browser. Pen line picked by the user; title and typed line are Claude's drafts (DESIGN.md → "Copy").
